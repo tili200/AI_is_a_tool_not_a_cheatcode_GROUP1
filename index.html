@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.I is a TOOL, Not a CHEAT CODE — Don't Get Cooked!</title>
+  <style>
+    :root {
+      --navy-dark: #0b192c;
+      --navy-mid: #132c4c;
+      --navy-light: #1e4270;
+      --ice-bg: #dcebfa;
+      --ice-card: #f2f8ff;
+      --orange-accent: #f36c21;
+      --orange-glow: #ff944d;
+      --crimson: #b8292f;
+      --crimson-dark: #7d191e;
+      --teal-good: #158053;
+      --teal-bright: #22c55e;
+      --gold: #fbbf24;
+      --ink: #0a1423;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b3b66 0%, var(--navy-dark) 80%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Main Game Container */
+    .game-shell {
+      width: 100%;
+      max-width: 780px;
+      background: var(--navy-mid);
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Course Top Header Strip */
+    .course-header {
+      background: #071120;
+      border-bottom: 3px solid var(--ink);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #93c5fd;
+    }
+
+    /* Top Poster Header */
+    .poster-header {
+      background: linear-gradient(180deg, #102542 0%, #0b192c 100%);
+      border-bottom: 4px solid var(--ink);
+      padding: 16px 52px 16px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .poster-title {
+      font-size: clamp(1.25rem, 3.5vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-shadow: 0 3px 0 var(--ink);
+      line-height: 1.15;
+    }
+
+    .poster-title .ai-highlight {
+      color: var(--orange-accent);
+    }
+
+    .poster-title .tool-highlight {
+      color: #60a5fa;
+    }
+
+    .poster-title .cheat-highlight {
+      color: #f87171;
+    }
+
+    .poster-sub {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--orange-accent);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .sound-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      right: 14px;
+      background: var(--navy-light);
+      color: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .sound-btn:hover {
+      background: #29568f;
+    }
+
+    /* HUD Bar */
+    .hud-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #0e2038;
+      border-bottom: 3px solid var(--ink);
+      align-items: center;
+    }
+
+    .hud-stat {
+      background: var(--navy-mid);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    .hud-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .hud-value {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .hud-value.streak {
+      color: var(--gold);
+    }
+
+    /* Cooked Heat Meter */
+    .heat-box {
+      background: var(--navy-mid);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .heat-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .heat-track {
+      width: 100%;
+      height: 14px;
+      background: #07101d;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .heat-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e 0%, #f59e0b 55%, #ef4444 100%);
+      transition: width 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Screens */
+    .screen {
+      padding: 24px 20px;
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Start Screen */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      align-items: center;
+      background: var(--ice-bg);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 580px) {
+      .intro-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hud-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .heat-box {
+        grid-column: span 2;
+      }
+    }
+
+    .intro-text h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
+    }
+
+    .intro-text p {
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .rules-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 540px) {
+      .rules-pills {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rule-card {
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--ice-card);
+      color: var(--ink);
+    }
+
+    .rule-card.do-card {
+      border-left: 8px solid var(--teal-good);
+    }
+
+    .rule-card.dont-card {
+      border-left: 8px solid var(--crimson);
+    }
+
+    .rule-card h3 {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .rule-card p {
+      font-size: 0.86rem;
+      color: #334155;
+      line-height: 1.35;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--white);
+      background: linear-gradient(180deg, var(--orange-glow) 0%, var(--orange-accent) 100%);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 5px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .primary-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* Active Gameplay Area */
+    .arena {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mascot-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 14px;
+    }
+
+    .speech-bubble {
+      flex: 1;
+      background: var(--ice-card);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.35;
+      position: relative;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+    }
+
+    .speech-bubble.good {
+      background: #dcfce7;
+      border-color: var(--teal-good);
+    }
+
+    .speech-bubble.bad {
+      background: #fee2e2;
+      border-color: var(--crimson);
+    }
+
+    /* Conveyor Timer Bar */
+    .timer-wrapper {
+      width: 100%;
+      background: #081322;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+    }
+
+    .timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.05s linear;
+    }
+
+    /* Scenario Card */
+    .scenario-card {
+      width: 100%;
+      min-height: 175px;
+      background: var(--ice-bg);
+      color: var(--ink);
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 8px 0 rgba(10, 20, 35, 0.45);
+      position: relative;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .scenario-card.pop {
+      animation: cardPop 0.25s ease;
+    }
+
+    .scenario-card.shake {
+      animation: cardShake 0.35s ease;
+    }
+
+    @keyframes cardPop {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+
+    .scenario-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: var(--navy-dark);
+      color: #93c5fd;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .scenario-prompt {
+      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--navy-dark);
+    }
+
+    /* Action Buttons */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .choice-btn {
+      padding: 16px 14px;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 5px 0 var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .choice-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .choice-btn.btn-do {
+      background: linear-gradient(180deg, #1ea86e 0%, var(--teal-good) 100%);
+    }
+
+    .choice-btn.btn-dont {
+      background: linear-gradient(180deg, #dc353c 0%, var(--crimson) 100%);
+    }
+
+    .key-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    /* Game Over Screen */
+    .gameover-box {
+      background: var(--ice-bg);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .gameover-box h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .gameover-box.legend h2 {
+      color: var(--teal-good);
+    }
+
+    .final-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .f-stat {
+      background: var(--white);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 6px;
+    }
+
+    .f-stat span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+    }
+
+    .f-stat strong {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+    }
+
+    .fact-callout {
+      background: var(--navy-dark);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .fact-callout strong {
+      color: var(--gold);
+    }
+
+    /* Poster Footer Stats Ticker */
+    .poster-footer {
+      background: #081322;
+      border-top: 3px solid var(--ink);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    .poster-footer span strong {
+      color: var(--orange-glow);
+      font-weight: 900;
+    }
+
+    /* Credits Footer Bar */
+    .credits-footer {
+      background: #050c17;
+      border-top: 2px solid #162b4a;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    .credits-title {
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      margin-bottom: 5px;
+      font-size: 0.7rem;
+    }
+
+    .credits-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 16px;
+    }
+
+    .credit-pill {
+      background: #0e1e36;
+      border: 1px solid #243f66;
+      color: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-shell">
+  <!-- Course Assignment Header -->
+  <div class="course-header">
+    MPTW1113-53 MEDIA TECHNOLOGY Assignment 2, Lecturer: Dr Noor Dayana
+  </div>
+
+  <!-- Header matching poster -->
+  <header class="poster-header">
+    <h1 class="poster-title">
+      <span class="ai-highlight">A.I</span> is a <span class="tool-highlight">TOOL</span>, Not a <span class="cheat-highlight">CHEAT CODE</span>
+    </h1>
+    <div class="poster-sub">Don't Get Cooked by AI!</div>
+    <button class="sound-btn" id="soundToggle" title="Toggle Sound">🔊</button>
+  </header>
+
+  <!-- HUD -->
+  <div class="hud-bar">
+    <div class="hud-stat">
+      <div class="hud-label">Score</div>
+      <div class="hud-value" id="scoreDisplay">0</div>
+    </div>
+    <div class="heat-box">
+      <div class="heat-top">
+        <span>🔥 Cooked Meter</span>
+        <span id="heatText">0%</span>
+      </div>
+      <div class="heat-track">
+        <div class="heat-fill" id="heatFill"></div>
+      </div>
+    </div>
+    <div class="hud-stat">
+      <div class="hud-label">Streak</div>
+      <div class="hud-value streak" id="streakDisplay">0x</div>
+    </div>
+  </div>
+
+  <!-- START SCREEN -->
+  <section class="screen active" id="startScreen">
+    <div class="intro-grid">
+      <!-- SVG Grad-Bot Mascot -->
+      <div style="display:flex;justify-content:center;">
+        <svg width="125" height="125" viewBox="0 0 140 140" aria-label="Grad-Bot Mascot">
+          <!-- Graduation Cap -->
+          <polygon points="70,12 124,32 70,50 16,32" fill="#7d191e" stroke="#0a1423" stroke-width="4"/>
+          <rect x="44" y="38" width="52" height="14" rx="4" fill="#9e2a2b" stroke="#0a1423" stroke-width="4"/>
+          <line x1="112" y1="36" x2="118" y2="62" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="118" cy="64" r="4" fill="#fbbf24"/>
+          <!-- Head -->
+          <rect x="34" y="48" width="72" height="54" rx="18" fill="#9e2a2b" stroke="#0a1423" stroke-width="4"/>
+          <!-- Visor -->
+          <rect x="44" y="58" width="52" height="32" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+          <!-- Happy Eyes -->
+          <path d="M53 74 Q58 66 63 74" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <path d="M77 74 Q82 66 87 74" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+          <!-- Body -->
+          <path d="M42 104 Q70 98 98 104 L106 132 L34 132 Z" fill="#7d191e" stroke="#0a1423" stroke-width="4"/>
+          <rect x="62" y="102" width="16" height="30" fill="#f36c21" stroke="#0a1423" stroke-width="3"/>
+        </svg>
+      </div>
+      <div class="intro-text">
+        <h2>Survive the Semester!</h2>
+        <p>
+          Student AI prompts are flying onto your submission desk! Decide fast whether each action is a smart <strong>AI TOOL (DO)</strong> or a dangerous <strong>CHEAT CODE / TRAP (DON'T)</strong> before your Cooked Meter hits <strong>100%</strong>!
+        </p>
+      </div>
+    </div>
+
+    <div class="rules-pills">
+      <div class="rule-card do-card">
+        <h3>✅ DO (Use as a Tool)</h3>
+        <p>Verify facts with trusted sources, follow campus rules, disclose AI use honestly, and write in your own words.</p>
+      </div>
+      <div class="rule-card dont-card">
+        <h3>🚫 DON'T (Avoid Traps)</h3>
+        <p>Never copy-paste AI work, share private info, trust unverified citations, or let AI do your thinking.</p>
+      </div>
+    </div>
+
+    <button class="primary-btn" id="startBtn">Start Game ▶</button>
+  </section>
+
+  <!-- GAMEPLAY SCREEN -->
+  <section class="screen" id="playScreen">
+    <div class="arena">
+      <div class="mascot-stage">
+        <div id="liveMascot"></div>
+        <div class="speech-bubble" id="mascotBubble">
+          Sort fast! Use Left/Right arrow keys or click the buttons below.
+        </div>
+      </div>
+
+      <div class="timer-wrapper">
+        <div class="timer-bar" id="timerBar"></div>
+      </div>
+
+      <div class="scenario-card" id="scenarioCard">
+        <span class="scenario-tag" id="scenarioTag">Incoming Action</span>
+        <div class="scenario-prompt" id="scenarioPrompt">Loading...</div>
+      </div>
+
+      <div class="controls-row">
+        <button class="choice-btn btn-do" id="btnDo">
+          <span>✅ DO (Smart Tool)</span>
+          <span class="key-hint">← Left Arrow / A</span>
+        </button>
+        <button class="choice-btn btn-dont" id="btnDont">
+          <span>🚫 DON'T (Trap!)</span>
+          <span class="key-hint">Right Arrow → / D</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER SCREEN -->
+  <section class="screen" id="overScreen">
+    <div class="gameover-box" id="gameoverBox">
+      <h2 id="overTitle">🔥 You Got Cooked!</h2>
+      <p id="overSubtitle">Academic integrity violations overheated your GPA.</p>
+
+      <div class="final-stats">
+        <div class="f-stat">
+          <span>Final Score</span>
+          <strong id="finalScore">0</strong>
+        </div>
+        <div class="f-stat">
+          <span>Best Streak</span>
+          <strong id="finalStreak">0x</strong>
+        </div>
+        <div class="f-stat">
+          <span>Cards Cleared</span>
+          <strong id="finalCleared">0</strong>
+        </div>
+      </div>
+
+      <div class="fact-callout" id="factCallout">
+        <strong>Did you know?</strong> 94% of university students use AI for coursework, yet only 5% actually know their campus AI rules!
+      </div>
+    </div>
+
+    <button class="primary-btn" id="restartBtn">Play Again ↻</button>
+  </section>
+
+  <!-- Footer Stats directly from Poster -->
+  <footer class="poster-footer">
+    <span><strong>94%</strong> use AI for coursework</span>
+    <span>Only <strong>5%</strong> know campus AI rules</span>
+    <span>Up to <strong>50%</strong> of AI citations are fake</span>
+  </footer>
+
+  <!-- Credits Footer -->
+  <div class="credits-footer">
+    <div class="credits-title">Credits</div>
+    <div class="credits-list">
+      <span class="credit-pill">Nizam Ashraffi (MPT264008)</span>
+      <span class="credit-pill">Amal Abusulttan (MPT264020)</span>
+      <span class="credit-pill">Laila (MPT264023)</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Scenarios directly grounded in the poster's DOs, DON'Ts, and 3 Traps
+  const SCENARIOS = [
+    // DOs (isDo: true)
+    {
+      text: "Ask AI to explain a tricky concept, then write the essay in your own words.",
+      isDo: true,
+      category: "Smart Helper",
+      feedback: "Nice! Use AI as a helper, then write in your own words."
+    },
+    {
+      text: "Double-check every AI-generated statistic against a peer-reviewed journal.",
+      isDo: true,
+      category: "Fact-Checking",
+      feedback: "Spot on! Always check every info with a trusted source."
+    },
+    {
+      text: "Check your university's AI policy and ask your lecturer before using AI on a lab report.",
+      isDo: true,
+      category: "Policy Check",
+      feedback: "Smart move! Follow university AI rules, and ask if you're not sure."
+    },
+    {
+      text: "Include an AI acknowledgement note explaining how you used AI to brainstorm.",
+      isDo: true,
+      category: "Transparency",
+      feedback: "Honesty wins! Be honest about how you used AI in assessments."
+    },
+    {
+      text: "Find and read the original PDF paper before citing a source AI suggested.",
+      isDo: true,
+      category: "Source Verification",
+      feedback: "Great catch! Never trust a reference until you verify the original."
+    },
+    {
+      text: "Use AI to quiz yourself with practice flashcards before finals.",
+      isDo: true,
+      category: "Active Study",
+      feedback: "Awesome! You're still doing the thinking yourself."
+    },
+    {
+      text: "Remove your student ID, full name, and private data before pasting text into a chatbot.",
+      isDo: true,
+      category: "Privacy Safe",
+      feedback: "Safe! Keeping private information out of public AI tools protects you."
+    },
+    {
+      text: "Use AI to check grammar on a rough draft you already wrote yourself.",
+      isDo: true,
+      category: "Editing Tool",
+      feedback: "Clean! Your ideas, your writing—AI just helped polish."
+    },
+
+    // DON'Ts & Traps (isDo: false)
+    {
+      text: "Copy-paste an entire AI essay and submit it with your name on top.",
+      isDo: false,
+      category: "The Copy-Paste Trap",
+      feedback: "COOKED! Submitting AI work as your own leads to academic misconduct."
+    },
+    {
+      text: "Paste AI-generated references into your bibliography without checking if they exist.",
+      isDo: false,
+      category: "The Hallucination Trap",
+      feedback: "COOKED! Up to 50% of AI-generated references are completely fake!"
+    },
+    {
+      text: "Use AI on a take-home exam without checking your syllabus or university AI rules.",
+      isDo: false,
+      category: "The Policy Blindspot",
+      feedback: "COOKED! Only 5% know campus AI rules—ignoring them risks violations."
+    },
+    {
+      text: "Paste your confidential research participants' names and phone numbers into AI.",
+      isDo: false,
+      category: "Privacy Risk",
+      feedback: "COOKED! Don't share private information with AI."
+    },
+    {
+      text: "Let AI read the prompt, plan the argument, and write every paragraph for you.",
+      isDo: false,
+      category: "Brain Offload",
+      feedback: "COOKED! Don't let AI do your thinking for you."
+    },
+    {
+      text: "Submit AI-generated code for a programming assignment when AI is banned.",
+      isDo: false,
+      category: "The Policy Blindspot",
+      feedback: "COOKED! Always check course rules before using AI in assessments."
+    },
+    {
+      text: "Assume an AI summary of a historical event is 100% accurate without verifying.",
+      isDo: false,
+      category: "The Hallucination Trap",
+      feedback: "COOKED! AI can invent info—verify using reliable academic sources."
+    },
+    {
+      text: "Hide the fact that you used AI on an assignment that requires disclosure.",
+      isDo: false,
+      category: "Dishonesty Trap",
+      feedback: "COOKED! Always be honest about how you used AI in assessments."
+    }
+  ];
+
+  const POSTER_FACTS = [
+    "<strong>94% of university students</strong> use AI for coursework — using it ethically sets you apart! (Digital Education Council, 2024)",
+    "<strong>Only 5% of students</strong> actually know their campus AI rules. Always read your syllabus! (Digital Education Council, 2024)",
+    "<strong>Up to 50% of AI-generated references</strong> are completely fake. Always find the original source! (Walters & Wilder, 2023)"
+  ];
+
+  // Game State
+  let score = 0;
+  let heat = 0;
+  let streak = 0;
+  let bestStreak = 0;
+  let cleared = 0;
+  let currentScenario = null;
+  let deck = [];
+  let timerId = null;
+  let baseDuration = 6500;
+  let isPlaying = false;
+  let soundEnabled = true;
+
+  // DOM Elements
+  const startScreen = document.getElementById("startScreen");
+  const playScreen = document.getElementById("playScreen");
+  const overScreen = document.getElementById("overScreen");
+  const scoreDisplay = document.getElementById("scoreDisplay");
+  const heatFill = document.getElementById("heatFill");
+  const heatText = document.getElementById("heatText");
+  const streakDisplay = document.getElementById("streakDisplay");
+  const mascotBubble = document.getElementById("mascotBubble");
+  const liveMascot = document.getElementById("liveMascot");
+  const timerBar = document.getElementById("timerBar");
+  const scenarioCard = document.getElementById("scenarioCard");
+  const scenarioTag = document.getElementById("scenarioTag");
+  const scenarioPrompt = document.getElementById("scenarioPrompt");
+
+  // Web Audio Synth for crisp retro sound effects
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  function playTone(type) {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+      if (type === "good") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else if (type === "bad") {
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.linearRampToValueAtTime(95, now + 0.28);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      }
+    } catch (e) {}
+  }
+
+  // Dynamic SVG Mascot expression
+  function renderMascot(mood) {
+    let eyes = `<path d="M53 74 Q58 66 63 74" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+                <path d="M77 74 Q82 66 87 74" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>`;
+    let badge = "";
+    if (mood === "cooked") {
+      eyes = `<path d="M52 67 L63 73 L52 79" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+              <path d="M88 67 L77 73 L88 79" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>`;
+      badge = `<text x="104" y="54" font-size="22">🔥</text>`;
+    } else if (mood === "happy") {
+      badge = `<text x="104" y="54" font-size="20">👍</text>`;
+    }
+
+    liveMascot.innerHTML = `
+      <svg width="78" height="78" viewBox="0 0 140 140">
+        <polygon points="70,12 124,32 70,50 16,32" fill="#7d191e" stroke="#0a1423" stroke-width="5"/>
+        <rect x="44" y="38" width="52" height="14" rx="4" fill="#9e2a2b" stroke="#0a1423" stroke-width="5"/>
+        <rect x="34" y="48" width="72" height="54" rx="18" fill="#9e2a2b" stroke="#0a1423" stroke-width="5"/>
+        <rect x="44" y="58" width="52" height="32" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="3"/>
+        ${eyes}
+        <path d="M42 104 Q70 98 98 104 L106 132 L34 132 Z" fill="#7d191e" stroke="#0a1423" stroke-width="5"/>
+        ${badge}
+      </svg>`;
+  }
+
+  function shuffleDeck() {
+    deck = [...SCENARIOS].sort(() => Math.random() - 0.5);
+  }
+
+  function updateHUD() {
+    scoreDisplay.textContent = score;
+    streakDisplay.textContent = `${streak}x`;
+    heat = Math.max(0, Math.min(100, heat));
+    heatFill.style.width = `${heat}%`;
+    heatText.textContent = `${heat}%`;
+  }
+
+  function showScreen(screen) {
+    [startScreen, playScreen, overScreen].forEach(s => s.classList.remove("active"));
+    screen.classList.add("active");
+  }
+
+  function startGame() {
+    score = 0;
+    heat = 0;
+    streak = 0;
+    bestStreak = 0;
+    cleared = 0;
+    baseDuration = 6800;
+    isPlaying = true;
+    shuffleDeck();
+    updateHUD();
+    renderMascot("happy");
+    mascotBubble.className = "speech-bubble";
+    mascotBubble.textContent = "Read fast! Is this a smart AI TOOL (DO) or a TRAP (DON'T)?";
+    showScreen(playScreen);
+    nextCard();
+  }
+
+  function nextCard() {
+    if (!isPlaying) return;
+    clearInterval(timerId);
+
+    if (deck.length === 0) shuffleDeck();
+    currentScenario = deck.pop();
+
+    scenarioTag.textContent = `Card #${cleared + 1}`;
+    scenarioPrompt.textContent = currentScenario.text;
+
+    scenarioCard.classList.remove("pop", "shake");
+    void scenarioCard.offsetWidth;
+    scenarioCard.classList.add("pop");
+
+    const duration = Math.max(3000, baseDuration - cleared * 140);
+    const startTime = Date.now();
+    timerBar.style.width = "100%";
+
+    timerId = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const pct = Math.max(0, 100 - (elapsed / duration) * 100);
+      timerBar.style.width = `${pct}%`;
+
+      if (pct <= 0) {
+        clearInterval(timerId);
+        handleTimeout();
+      }
+    }, 40);
+  }
+
+  function handleTimeout() {
+    if (!isPlaying) return;
+    playTone("bad");
+    streak = 0;
+    heat += 25;
+    renderMascot("cooked");
+    mascotBubble.className = "speech-bubble bad";
+    mascotBubble.textContent = "⏰ Too slow! Hesitating let a trap slip past (+25% Heat).";
+    scenarioCard.classList.add("shake");
+    updateHUD();
+
+    if (heat >= 100) {
+      endGame();
+    } else {
+      setTimeout(nextCard, 950);
+    }
+  }
+
+  function handleChoice(choseDo) {
+    if (!isPlaying || !currentScenario) return;
+    clearInterval(timerId);
+
+    const correct = choseDo === currentScenario.isDo;
+    if (correct) {
+      playTone("good");
+      streak += 1;
+      if (streak > bestStreak) bestStreak = streak;
+      cleared += 1;
+      const bonus = Math.min(4, 1 + Math.floor(streak / 3));
+      score += 100 * bonus;
+      heat = Math.max(0, heat - 5);
+
+      renderMascot("happy");
+      mascotBubble.className = "speech-bubble good";
+      mascotBubble.textContent = `✅ ${currentScenario.feedback}`;
+    } else {
+      playTone("bad");
+      streak = 0;
+      heat += 34;
+
+      renderMascot("cooked");
+      mascotBubble.className = "speech-bubble bad";
+      mascotBubble.textContent = `🔥 [${currentScenario.category}] ${currentScenario.feedback}`;
+      scenarioCard.classList.add("shake");
+    }
+
+    updateHUD();
+
+    if (heat >= 100) {
+      setTimeout(endGame, 750);
+    } else {
+      setTimeout(nextCard, 950);
+    }
+  }
+
+  function endGame() {
+    isPlaying = false;
+    clearInterval(timerId);
+
+    const box = document.getElementById("gameoverBox");
+    const title = document.getElementById("overTitle");
+    const sub = document.getElementById("overSubtitle");
+
+    if (score >= 2500) {
+      box.classList.add("legend");
+      title.textContent = "🎓 Academic Integrity Legend!";
+      sub.textContent = "You mastered AI as a tool without falling for the cheat-code traps.";
+    } else {
+      box.classList.remove("legend");
+      title.textContent = "🔥 You Got Cooked by AI!";
+      sub.textContent = "Your Cooked Meter hit 100%. Review the rules and try again!";
+    }
+
+    document.getElementById("finalScore").textContent = score;
+    document.getElementById("finalStreak").textContent = `${bestStreak}x`;
+    document.getElementById("finalCleared").textContent = cleared;
+    document.getElementById("factCallout").innerHTML =
+      POSTER_FACTS[Math.floor(Math.random() * POSTER_FACTS.length)];
+
+    showScreen(overScreen);
+  }
+
+  // Event Listeners
+  document.getElementById("startBtn").addEventListener("click", startGame);
+  document.getElementById("restartBtn").addEventListener("click", startGame);
+  document.getElementById("btnDo").addEventListener("click", () => handleChoice(true));
+  document.getElementById("btnDont").addEventListener("click", () => handleChoice(false));
+
+  document.getElementById("soundToggle").addEventListener("click", (e) => {
+    soundEnabled = !soundEnabled;
+    e.target.textContent = soundEnabled ? "🔊" : "🔇";
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!isPlaying) return;
+    if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") {
+      handleChoice(true);
+    } else if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") {
+      handleChoice(false);
+    }
+  });
+</script>
+</body>
+</html>
